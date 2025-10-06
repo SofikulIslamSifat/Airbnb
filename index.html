@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airbnb - Vacation Rentals, Cabins, Beach Houses & More</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="bg-white border-b sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="flex justify-between items-center h-20">
+                    <!-- Logo -->
+                    <div class="flex items-center">
+                        <svg width="32" height="32" viewBox="0 0 32 32" class="text-red-500 fill-current">
+                            <path d="M16 1C7.7 1 1 7.7 1 16s6.7 15 15 15 15-6.7 15-15S24.3 1 16 1zm0 2.8c6.7 0 12.2 5.5 12.2 12.2S22.7 28.2 16 28.2 3.8 22.7 3.8 16 9.3 3.8 16 3.8z"/>
+                            <path d="M16 6.2c-5.4 0-9.8 4.4-9.8 9.8s4.4 9.8 9.8 9.8 9.8-4.4 9.8-9.8-4.4-9.8-9.8-9.8zm0 2.5c4 0 7.3 3.3 7.3 7.3s-3.3 7.3-7.3 7.3-7.3-3.3-7.3-7.3 3.3-7.3 7.3-7.3z"/>
+                        </svg>
+                        <span class="ml-2 text-xl font-bold text-red-500">airbnb</span>
+                    </div>
+                    
+                    <!-- Navigation Tabs -->
+                    <div class="hidden md:flex items-center space-x-8">
+                        <div class="flex items-center space-x-1 text-gray-900 border-b-2 border-gray-900 pb-4">
+                            <i class="fas fa-home text-sm"></i>
+                            <span class="font-medium">Homes</span>
+                            <span class="bg-red-500 text-white text-xs px-1 rounded">NEW</span>
+                        </div>
+                        <div class="flex items-center space-x-1 text-gray-500 hover:text-gray-900 pb-4">
+                            <i class="fas fa-star text-sm"></i>
+                            <span class="font-medium">Experiences</span>
+                        </div>
+                        <div class="flex items-center space-x-1 text-gray-500 hover:text-gray-900 pb-4">
+                            <i class="fas fa-map text-sm"></i>
+                            <span class="font-medium">Services</span>
+                            <span class="bg-blue-500 text-white text-xs px-1 rounded">NEW</span>
+                        </div>
+                    </div>
+                    
+                    <!-- User Menu -->
+                    <div class="flex items-center space-x-4">
+                        <button class="hidden md:block text-sm font-medium text-gray-700 hover:bg-gray-100 px-3 py-2 rounded-full">
+                            Become a host
+                        </button>
+                        <button class="p-2 hover:bg-gray-100 rounded-full">
+                            <i class="fas fa-globe text-gray-700"></i>
+                        </button>
+                        <div class="flex items-center border border-gray-300 rounded-full p-2 hover:shadow-md transition-shadow">
+                            <i class="fas fa-bars text-gray-700 mr-3"></i>
+                            <i class="fas fa-user-circle text-gray-500 text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Search Bar -->
+        <div class="bg-white py-4 border-b">
+            <div class="max-w-4xl mx-auto px-6">
+                <div class="flex items-center bg-white border border-gray-300 rounded-full shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="flex-1 px-6 py-4 border-r border-gray-300">
+                        <div class="text-xs font-semibold text-gray-800 mb-1">Where</div>
+                        <input type="text" placeholder="Search destinations" class="text-sm text-gray-600 bg-transparent outline-none w-full">
+                    </div>
+                    <div class="flex-1 px-6 py-4 border-r border-gray-300">
+                        <div class="text-xs font-semibold text-gray-800 mb-1">Check in</div>
+                        <div class="text-sm text-gray-400">Add dates</div>
+                    </div>
+                    <div class="flex-1 px-6 py-4 border-r border-gray-300">
+                        <div class="text-xs font-semibold text-gray-800 mb-1">Check out</div>
+                        <div class="text-sm text-gray-400">Add dates</div>
+                    </div>
+                    <div class="flex-1 px-6 py-4">
+                        <div class="text-xs font-semibold text-gray-800 mb-1">Who</div>
+                        <div class="text-sm text-gray-400">Add guests</div>
+                    </div>
+                    <button class="bg-red-500 text-white p-4 rounded-full mr-2 hover:bg-red-600 transition-colors">
+                        <i class="fas fa-search text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Search -->
+        <div class="md:hidden bg-white border-b p-4">
+            <div class="flex items-center bg-gray-100 rounded-full p-4">
+                <i class="fas fa-home text-gray-400 mr-3"></i>
+                <div>
+                    <div class="text-sm font-medium">Anywhere</div>
+                    <div class="text-xs text-gray-500">Anytime • Add guests</div>
+                </div>
+                <button class="ml-auto bg-red-500 text-white p-2 rounded-full">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="max-w-7xl mx-auto px-6 py-6">
+            <!-- Section Title -->
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-semibold text-gray-900">Popular homes in Dhaka District</h2>
+                <button class="text-gray-600 hover:text-gray-900">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <!-- Listings Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-7 gap-4 mb-12">
+                <div v-for="listing in listings" :key="listing.id" class="cursor-pointer group">
+                    <!-- Image -->
+                    <div class="relative mb-3 overflow-hidden rounded-xl">
+                        <img :src="listing.image" :alt="listing.title" 
+                             class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300">
+                        <button class="absolute top-3 right-3 text-white hover:scale-110 transition-transform">
+                            <i class="far fa-heart text-xl drop-shadow-lg"></i>
+                        </button>
+                        <div class="absolute top-3 left-3 bg-white px-2 py-1 rounded-md text-xs font-medium shadow-sm">
+                            Guest favorite
+                        </div>
+                    </div>
+                    
+                    <!-- Details -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-medium text-gray-900 text-sm">{{ listing.title }}</h3>
+                            <div class="flex items-center ml-2 flex-shrink-0">
+                                <i class="fas fa-star text-xs text-gray-900"></i>
+                                <span class="text-sm ml-1 text-gray-900">{{ listing.rating }}</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm">${{ listing.price }} for {{ listing.duration }}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Second Section -->
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-semibold text-gray-900">Available next month in Kuala Lumpur</h2>
+                <button class="text-gray-600 hover:text-gray-900">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-7 gap-4 mb-12">
+                <div v-for="listing in secondListings" :key="listing.id" class="cursor-pointer group">
+                    <div class="relative mb-3 overflow-hidden rounded-xl">
+                        <img :src="listing.image" :alt="listing.title" 
+                             class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300">
+                        <button class="absolute top-3 right-3 text-white hover:scale-110 transition-transform">
+                            <i class="far fa-heart text-xl drop-shadow-lg"></i>
+                        </button>
+                        <div class="absolute top-3 left-3 bg-white px-2 py-1 rounded-md text-xs font-medium shadow-sm">
+                            Guest favorite
+                        </div>
+                    </div>
+                    <div class="space-y-1">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-medium text-gray-900 text-sm">{{ listing.title }}</h3>
+                            <div class="flex items-center ml-2 flex-shrink-0">
+                                <i class="fas fa-star text-xs text-gray-900"></i>
+                                <span class="text-sm ml-1 text-gray-900">{{ listing.rating }}</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm">${{ listing.price }} for {{ listing.duration }}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Inspiration Section -->
+            <div class="mb-6">
+                <h2 class="text-2xl font-semibold text-gray-900 mb-6">Inspiration for future getaways</h2>
+                <div class="border-b border-gray-200 mb-8">
+                    <div class="flex space-x-8">
+                        <button class="pb-4 border-b-2 border-gray-900 text-gray-900 font-medium">Travel tips & inspiration</button>
+                        <button class="pb-4 text-gray-500 hover:text-gray-900">Airbnb-friendly apartments</button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8">
+                    <div class="space-y-4">
+                        <div>
+                            <h3 class="font-medium text-gray-900 mb-1">Family travel hub</h3>
+                            <p class="text-gray-600 text-sm">Tips and inspiration</p>
+                        </div>
+                        <div>
+                            <h3 class="font-medium text-gray-900 mb-1">Kid-friendly state parks</h3>
+                            <p class="text-gray-600 text-sm">Check out these family-friendly hikes</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-medium text-gray-900 mb-1">Family budget travel</h3>
+                        <p class="text-gray-600 text-sm">Get there for less</p>
+                    </div>
+                    <div>
+                        <h3 class="font-medium text-gray-900 mb-1">Vacation ideas for any budget</h3>
+                        <p class="text-gray-600 text-sm">Make it special without making it spendy</p>
+                    </div>
+                    <div>
+                        <h3 class="font-medium text-gray-900 mb-1">Travel Europe on a budget</h3>
+                        <p class="text-gray-600 text-sm">How to take the kids to Europe for less</p>
+                    </div>
+                    <div>
+                        <h3 class="font-medium text-gray-900 mb-1">Outdoor adventure</h3>
+                        <p class="text-gray-600 text-sm">Explore nature with the family</p>
+                    </div>
+                    <div>
+                        <h3 class="font-medium text-gray-900 mb-1">Bucket list national parks</h3>
+                        <p class="text-gray-600 text-sm">Must-see parks for family travel</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-gray-50 border-t">
+            <div class="max-w-7xl mx-auto px-6 py-12">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div>
+                        <h3 class="font-medium text-gray-900 mb-4">Support</h3>
+                        <ul class="space-y-3 text-sm text-gray-600">
+                            <li><a href="#" class="hover:underline">Help Center</a></li>
+                            <li><a href="#" class="hover:underline">Get help with a safety issue</a></li>
+                            <li><a href="#" class="hover:underline">AirCover</a></li>
+                            <li><a href="#" class="hover:underline">Anti-discrimination</a></li>
+                            <li><a href="#" class="hover:underline">Disability support</a></li>
+                            <li><a href="#" class="hover:underline">Cancellation options</a></li>
+                            <li><a href="#" class="hover:underline">Report neighborhood concern</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-medium text-gray-900 mb-4">Hosting</h3>
+                        <ul class="space-y-3 text-sm text-gray-600">
+                            <li><a href="#" class="hover:underline">Airbnb your home</a></li>
+                            <li><a href="#" class="hover:underline">Airbnb your experience</a></li>
+                            <li><a href="#" class="hover:underline">Airbnb your service</a></li>
+                            <li><a href="#" class="hover:underline">AirCover for Hosts</a></li>
+                            <li><a href="#" class="hover:underline">Hosting resources</a></li>
+                            <li><a href="#" class="hover:underline">Community forum</a></li>
+                            <li><a href="#" class="hover:underline">Hosting responsibly</a></li>
+                            <li><a href="#" class="hover:underline">Airbnb-friendly apartments</a></li>
+                            <li><a href="#" class="hover:underline">Join a free Hosting class</a></li>
+                            <li><a href="#" class="hover:underline">Find a co-host</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-medium text-gray-900 mb-4">Airbnb</h3>
+                        <ul class="space-y-3 text-sm text-gray-600">
+                            <li><a href="#" class="hover:underline">2025 Summer Release</a></li>
+                            <li><a href="#" class="hover:underline">Newsroom</a></li>
+                            <li><a href="#" class="hover:underline">Careers</a></li>
+                            <li><a href="#" class="hover:underline">Investors</a></li>
+                            <li><a href="#" class="hover:underline">Gift cards</a></li>
+                            <li><a href="#" class="hover:underline">Airbnb.org emergency stays</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
